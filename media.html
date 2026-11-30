@@ -4,43 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Media Gereja | Gereja SDA Koporingan</title>
+<meta name="description" content="Galeri foto, album Facebook, saluran YouTube, dan bahan terbitan Gereja SDA Koporingan.">
+<meta property="og:title" content="Media Gereja | Gereja SDA Koporingan">
+<meta property="og:description" content="Galeri foto, album Facebook, saluran YouTube, dan bahan terbitan Gereja SDA Koporingan.">
+<meta property="og:image" content="public/gereja-thumb.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="public/logo-sda.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="public/styles.css">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
-
-:root {
-  --primary: #0b1d3a;
-  --accent: #d63b3b;
-  --gold: #c9a96e;
-  --bg: #ffffff;
-  --bg-light: #f8f9fb;
-  --text: #1d1d1f;
-  --text-muted: #86868b;
-  --radius: 16px;
-  --shadow: 0 10px 40px rgba(0,0,0,0.06);
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-.container { width: 92%; max-width: 1200px; margin: auto; }
-
-.navbar { position: fixed; width: 100%; top: 0; left: 0; padding: 20px 0; background: rgba(11, 29, 58, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 1000; box-shadow: 0 4px 30px rgba(0,0,0,0.1); }
-.nav-inner { width: 92%; max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
-.navbar img { height: 48px; filter: brightness(1.1); }
-.navbar ul { list-style: none; display: flex; gap: 28px; align-items: center; }
-.navbar ul li a { text-decoration: none; color: rgba(255,255,255,0.9); font-weight: 500; font-size: 14px; transition: 0.3s; }
-.navbar ul li a:hover { color: #fff; }
-.menu-toggle { display: none; font-size: 26px; color: white; cursor: pointer; }
-.social-top { display: flex; gap: 18px; align-items: center; }
-.social-top a { color: rgba(255,255,255,0.85); font-size: 20px; transition: 0.3s; text-decoration: none; }
-.social-top a:hover { transform: scale(1.15); }
-.social-top .fa-facebook:hover { color: #1877F2; }
-.social-top .fa-youtube:hover { color: #FF0000; }
-
 .banner { padding-top: 150px; padding-bottom: 50px; background: var(--bg-light); text-align: center; position: relative; }
 .banner::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: var(--gold); border-radius: 2px; }
 .banner h1 { font-family: 'Playfair Display', serif; font-size: clamp(36px, 5vw, 52px); font-weight: 700; color: var(--primary); }
@@ -53,12 +28,14 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 .gallery img:hover { transform: scale(1.02); }
 
 .album-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 20px; }
-.album-card { background: var(--bg); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: 0.3s; box-shadow: var(--shadow); border: 1px solid #f0f0f2; }
+.album-card { background: var(--bg); border-radius: var(--radius); overflow: hidden; cursor: pointer; transition: 0.3s; box-shadow: var(--shadow); border: 1px solid #f0f0f2; display: flex; flex-direction: column; text-decoration: none; color: inherit; }
 .album-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
 .album-card img { width: 100%; height: 200px; object-fit: cover; }
 .album-card .album-info { padding: 16px 20px; }
 .album-card .album-info h3 { font-size: 15px; font-weight: 600; color: var(--primary); }
 .album-card .album-info p { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+.album-fallback { padding: 28px 20px; text-align: center; }
+.album-fallback i { font-size: 32px; color: #1877F2; margin-bottom: 10px; }
 
 .photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 20px; }
 .photo-grid img { width: 100%; height: 180px; object-fit: cover; border-radius: 10px; cursor: pointer; transition: 0.3s; }
@@ -88,17 +65,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 .back-btn { display: inline-flex; align-items: center; gap: 8px; color: var(--primary); font-weight: 600; font-size: 14px; margin-bottom: 20px; cursor: pointer; background: none; border: none; text-decoration: none; }
 .back-btn:hover { color: var(--accent); }
 
-.fade { opacity: 0; transform: translateY(40px); transition: 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.fade.show { opacity: 1; transform: translateY(0); }
-
-.footer { text-align: center; padding: 40px 0; background: var(--bg-light); color: var(--text-muted); font-size: 14px; border-top: 1px solid #f0f0f2; }
-
 @media (max-width: 900px) {
-  .menu-toggle { display: block; }
-  .navbar ul { position: absolute; top: 75px; right: 5%; background: rgba(11, 29, 58, 0.96); backdrop-filter: blur(20px); width: 240px; flex-direction: column; align-items: flex-end; padding: 24px; border-radius: 16px; display: none; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
-  .navbar ul.active { display: flex; }
-  .navbar ul li { width: 100%; margin-bottom: 18px; }
-  .navbar ul li:last-child { margin-bottom: 0; }
   .banner h1 { font-size: 32px; }
   .lightbox-nav { width: 40px; height: 40px; font-size: 20px; }
   .lightbox-prev { left: 10px; }
@@ -201,6 +168,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 <audio id="bg-music" autoplay loop><source src="public/music.mp3" type="audio/mpeg"></audio>
 
+<script src="public/app.js"></script>
 <script>
 const ALBUMS = [
     { url: "https://www.facebook.com/media/set/?set=a.103869245992982&type=3", label: "Album Gereja 1" },
@@ -208,37 +176,6 @@ const ALBUMS = [
 ];
 
 const PROXY = "https://api.allorigins.win/raw?url=";
-
-const bgMusic = document.getElementById('bg-music');
-const savedTime = sessionStorage.getItem('musicTime');
-const parsedTime = savedTime !== null ? parseFloat(savedTime) : NaN;
-if (!isNaN(parsedTime)) {
-    const restoreTime = () => { bgMusic.currentTime = parsedTime; };
-    if (bgMusic.readyState >= 1) restoreTime();
-    else bgMusic.addEventListener('loadedmetadata', restoreTime, { once: true });
-}
-bgMusic.addEventListener('timeupdate', () => sessionStorage.setItem('musicTime', bgMusic.currentTime));
-const pp = bgMusic.play();
-if (pp !== undefined) pp.catch(() => {});
-document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play().catch(() => {}); });
-
-document.getElementById("menu-toggle").addEventListener("click", () => {
-    document.getElementById("nav-links").classList.toggle("active");
-});
-document.querySelectorAll("#nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("nav-links").classList.remove("active");
-    });
-});
-
-function checkFade() {
-    const triggerBottom = window.innerHeight * 0.85;
-    document.querySelectorAll('.fade:not(.show)').forEach(el => {
-        if (el.getBoundingClientRect().top < triggerBottom) el.classList.add('show');
-    });
-}
-window.addEventListener('scroll', checkFade);
-window.addEventListener('load', checkFade);
 
 const lb = document.getElementById('lightbox');
 const lbImg = document.getElementById('lb-img');
@@ -333,16 +270,14 @@ async function loadAlbums() {
         
         try {
             const photos = await scrapeAlbumPhotos(album.url);
-            const info = card.querySelector('.album-info');
             if (photos.length > 0) {
                 card.innerHTML = `<img src="${photos[0]}" alt="${album.label}" loading="lazy" onerror="this.style.display='none'"><div class="album-info"><h3>${album.label}</h3><p>${photos.length} foto</p></div>`;
                 card.onclick = () => openLightbox(photos, 0);
             } else {
-                info.innerHTML = `<h3>${album.label}</h3><p>Tiada foto ditemui.</p>`;
+                card.innerHTML = `<a href="${album.url}" target="_blank" rel="noopener noreferrer" class="album-fallback" style="text-decoration:none; color:inherit;"><i class="fab fa-facebook"></i><div class="album-info" style="padding:0;"><h3>${album.label}</h3><p>Buka album terus di Facebook <i class="fas fa-external-link-alt"></i></p></div></a>`;
             }
         } catch (e) {
-            const info = card.querySelector('.album-info');
-            info.innerHTML = `<h3>${album.label}</h3><p style="color:#d63b3b;">Gagal memuatkan album.</p>`;
+            card.innerHTML = `<a href="${album.url}" target="_blank" rel="noopener noreferrer" class="album-fallback" style="text-decoration:none; color:inherit;"><i class="fab fa-facebook"></i><div class="album-info" style="padding:0;"><h3>${album.label}</h3><p>Buka album terus di Facebook <i class="fas fa-external-link-alt"></i></p></div></a>`;
         }
     }
     loading.style.display = 'none';

@@ -4,42 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hubungi Kami | Gereja SDA Koporingan</title>
+<meta name="description" content="Hubungi barisan Elder Gereja SDA Koporingan, waktu kebaktian, dan lokasi gereja di Kampung Koporingan, Tamparuli.">
+<meta property="og:title" content="Hubungi Kami | Gereja SDA Koporingan">
+<meta property="og:description" content="Hubungi barisan Elder Gereja SDA Koporingan, waktu kebaktian, dan lokasi gereja.">
+<meta property="og:image" content="public/gereja-thumb.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="public/logo-sda.png">
 
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="public/styles.css">
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap');
-
-:root {
-  --primary: #0b1d3a;
-  --accent: #d63b3b;
-  --gold: #c9a96e;
-  --bg: #ffffff;
-  --bg-light: #f8f9fb;
-  --text: #1d1d1f;
-  --text-muted: #86868b;
-  --radius: 16px;
-  --shadow: 0 10px 40px rgba(0,0,0,0.06);
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-.container { width: 92%; max-width: 1200px; margin: auto; }
-
-.navbar { position: fixed; width: 100%; top: 0; left: 0; padding: 20px 0; background: rgba(11, 29, 58, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 1000; box-shadow: 0 4px 30px rgba(0,0,0,0.1); }
-.nav-inner { width: 92%; max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
-.navbar img { height: 48px; filter: brightness(1.1); }
-.navbar ul { list-style: none; display: flex; gap: 28px; align-items: center; }
-.navbar ul li a { text-decoration: none; color: rgba(255,255,255,0.9); font-weight: 500; font-size: 14px; transition: 0.3s; }
-.navbar ul li a:hover { color: #fff; }
-.menu-toggle { display: none; font-size: 26px; color: white; cursor: pointer; }
-.social-top { display: flex; gap: 18px; align-items: center; }
-.social-top a { color: rgba(255,255,255,0.85); font-size: 20px; transition: 0.3s; text-decoration: none; }
-.social-top a:hover { transform: scale(1.15); }
-.social-top .fa-facebook:hover { color: #1877F2; }
-.social-top .fa-youtube:hover { color: #FF0000; }
+body { line-height: 1.6; }
 
 .banner { padding-top: 150px; padding-bottom: 50px; background: var(--bg-light); text-align: center; position: relative; }
 .banner::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60px; height: 3px; background: var(--gold); border-radius: 2px; }
@@ -74,16 +51,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 .main-fab { background: #25D366; color: white; width: 64px; height: 64px; border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 28px; cursor: pointer; box-shadow: 0 10px 30px rgba(37,211,102,0.4); border: none; transition: 0.3s; }
 .main-fab:hover { transform: scale(1.05); }
 
-.fade { opacity: 0; transform: translateY(40px); transition: 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.fade.show { opacity: 1; transform: translateY(0); }
-.footer { text-align: center; padding: 40px 0; background: var(--bg-light); color: var(--text-muted); font-size: 13px; border-top: 1px solid #f0f0f2; }
-
 @media (max-width: 900px) {
-  .menu-toggle { display: block; }
-  .navbar ul { position: absolute; top: 75px; right: 5%; background: rgba(11, 29, 58, 0.96); backdrop-filter: blur(20px); width: 240px; flex-direction: column; align-items: flex-end; padding: 24px; border-radius: 16px; display: none; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
-  .navbar ul.active { display: flex; }
-  .navbar ul li { width: 100%; margin-bottom: 18px; }
-  .navbar ul li:last-child { margin-bottom: 0; }
   .banner h1 { font-size: 32px; }
   .elders-grid { grid-template-columns: 1fr; gap: 24px; }
   .elder-img { height: 280px; }
@@ -221,39 +189,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 <audio id="bg-music" autoplay loop><source src="public/music.mp3" type="audio/mpeg"></audio>
 
+<script src="public/app.js"></script>
 <script>
-const bgMusic = document.getElementById('bg-music');
-const savedTime = sessionStorage.getItem('musicTime');
-const parsedTime = savedTime !== null ? parseFloat(savedTime) : NaN;
-if (!isNaN(parsedTime)) {
-    const restoreTime = () => { bgMusic.currentTime = parsedTime; };
-    if (bgMusic.readyState >= 1) restoreTime();
-    else bgMusic.addEventListener('loadedmetadata', restoreTime, { once: true });
-}
-bgMusic.addEventListener('timeupdate', () => sessionStorage.setItem('musicTime', bgMusic.currentTime));
-const pp = bgMusic.play();
-if (pp !== undefined) pp.catch(() => {});
-document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play().catch(() => {}); });
-
 function toggleFab() { document.getElementById('fab-menu').classList.toggle('active'); }
-
-document.getElementById("menu-toggle").addEventListener("click", () => {
-    document.getElementById("nav-links").classList.toggle("active");
-});
-document.querySelectorAll("#nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("nav-links").classList.remove("active");
-    });
-});
-
-const fadeElements = document.querySelectorAll('.fade');
-function checkFade() {
-    fadeElements.forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.85) el.classList.add('show');
-    });
-}
-window.addEventListener('scroll', checkFade);
-window.addEventListener('load', checkFade);
 </script>
 </body>
 </html>

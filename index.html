@@ -4,41 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Gereja SDA Koporingan</title>
+<meta name="description" content="Laman rasmi Gereja Seventh-day Adventist (SDA) Koporingan, Tamparuli, Sabah. Jadual petugas, pengumuman, media, dan maklumat jemaat.">
+<meta property="og:title" content="Gereja SDA Koporingan">
+<meta property="og:description" content="Komuniti iman yang bersatu dalam kasih Kristus, melayani dan memberkati sesama.">
+<meta property="og:image" content="public/gereja-thumb.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="public/logo-sda.png">
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="public/styles.css">
 
 <style>
-:root {
-  --primary: #0b1d3a;
-  --accent: #d63b3b;
-  --gold: #c9a96e;
-  --bg: #ffffff;
-  --bg-light: #f8f9fb;
-  --text: #1d1d1f;
-  --text-muted: #86868b;
-  --radius: 16px;
-  --shadow: 0 10px 40px rgba(0,0,0,0.06);
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-.container { width: 92%; max-width: 1200px; margin: auto; }
-
-.navbar { position: fixed; width: 100%; top: 0; left: 0; padding: 20px 0; background: transparent; z-index: 1000; transition: 0.4s; }
+.navbar { background: transparent; box-shadow: none; }
 .navbar.scrolled { background: rgba(11, 29, 58, 0.95); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 4px 30px rgba(0,0,0,0.1); }
-.nav-inner { width: 92%; max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
-.navbar img { height: 48px; filter: brightness(1.1); }
-.navbar ul { list-style: none; display: flex; gap: 28px; align-items: center; }
-.navbar ul li a { text-decoration: none; color: rgba(255,255,255,0.9); font-weight: 500; font-size: 14px; transition: 0.3s; }
-.navbar ul li a:hover { color: #fff; }
-.menu-toggle { display: none; font-size: 26px; color: white; cursor: pointer; }
-.social-top { display: flex; gap: 18px; align-items: center; }
-.social-top a { color: rgba(255,255,255,0.85); font-size: 20px; transition: 0.3s; text-decoration: none; }
-.social-top a:hover { transform: scale(1.15); }
-.social-top .fa-facebook:hover { color: #1877F2; }
-.social-top .fa-youtube:hover { color: #FF0000; }
 
 .hero { position: relative; height: 100vh; min-height: 600px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
 .hero img { position: absolute; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.5s ease; }
@@ -83,17 +62,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 .youth-card h4 { font-family: 'Playfair Display', serif; font-size: 24px; opacity: 0.8; font-weight: 400; }
 .youth-card h2 { font-size: 32px; font-weight: 800; margin: 8px 0 24px; }
 
-.fade { opacity: 0; transform: translateY(40px); transition: 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
-.fade.show { opacity: 1; transform: translateY(0); }
-
-.footer { text-align: center; padding: 60px; background: var(--bg-light); color: var(--text-muted); font-size: 13px; border-top: 1px solid #f0f0f2; line-height: 1.8; }
-
 @media (max-width: 900px) {
-  .menu-toggle { display: block; }
-  .navbar ul { position: absolute; top: 75px; right: 5%; background: rgba(11, 29, 58, 0.96); backdrop-filter: blur(20px); width: 240px; flex-direction: column; align-items: flex-end; padding: 24px; border-radius: 16px; display: none; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
-  .navbar ul.active { display: flex; }
-  .navbar ul li { width: 100%; margin-bottom: 18px; }
-  .navbar ul li:last-child { margin-bottom: 0; }
   .mini-grid { grid-template-columns: 1fr; }
   .hero-content h1 { font-size: 32px; }
 }
@@ -192,20 +161,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 <audio id="bg-music" autoplay loop><source src="public/music.mp3" type="audio/mpeg"></audio>
 
+<script src="public/app.js"></script>
 <script>
-const bgMusic = document.getElementById('bg-music');
-const savedTime = sessionStorage.getItem('musicTime');
-const parsedTime = savedTime !== null ? parseFloat(savedTime) : NaN;
-if (!isNaN(parsedTime)) {
-    const restoreTime = () => { bgMusic.currentTime = parsedTime; };
-    if (bgMusic.readyState >= 1) restoreTime();
-    else bgMusic.addEventListener('loadedmetadata', restoreTime, { once: true });
-}
-bgMusic.addEventListener('timeupdate', () => sessionStorage.setItem('musicTime', bgMusic.currentTime));
-const pp = bgMusic.play();
-if (pp !== undefined) pp.catch(() => {});
-document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play().catch(() => {}); });
-
 window.addEventListener("scroll", () => document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 50));
 
 const imgs = document.querySelectorAll('.hero img');
@@ -215,46 +172,6 @@ setInterval(() => {
     idx = (idx + 1) % imgs.length;
     imgs[idx].classList.add('active');
 }, 5000);
-
-const SS_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRVPEOB6hYheFOpY542K8yXu_5AVdZMV5nO-v5Gph-I4wJZJHDgmEi7uNJhN2DI0g/pub?gid=546730745&single=true&output=csv";
-const KHOTBAH_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRVPEOB6hYheFOpY542K8yXu_5AVdZMV5nO-v5Gph-I4wJZJHDgmEi7uNJhN2DI0g/pub?gid=382933480&single=true&output=csv";
-
-function parseCSV(text) {
-    let rows = [], row = [], cell = '', inQ = false;
-    for (let i = 0; i < text.length; i++) {
-        let c = text[i], n = text[i+1];
-        if (c === '"') {
-            if (inQ && n === '"') { cell += '"'; i++; }
-            else { inQ = !inQ; }
-        } else if (c === ',' && !inQ) {
-            row.push(cell.trim()); cell = '';
-        } else if ((c === '\n' || c === '\r') && !inQ) {
-            if (c === '\r' && n === '\n') i++;
-            row.push(cell.trim()); rows.push(row);
-            row = []; cell = '';
-        } else { cell += c; }
-    }
-    if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
-    return rows;
-}
-
-function escapeHTML(str) {
-    return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
-}
-
-function parseSmartDate(dayStr, monthStr) {
-    const dayMatch = (dayStr || "").match(/\d+/);
-    const cleanDay = dayMatch ? parseInt(dayMatch[0], 10) : 1;
-    let month = 6;
-    let mText = (monthStr || "").toUpperCase();
-    if(mText.includes('JAN')) month = 0; else if(mText.includes('FEB')) month = 1;
-    else if(mText.includes('MAC')||mText.includes('MAR')) month = 2; else if(mText.includes('APR')) month = 3;
-    else if(mText.includes('MEI')||mText.includes('MAY')) month = 4; else if(mText.includes('JUN')) month = 5;
-    else if(mText.includes('JUL')) month = 6; else if(mText.includes('OGO')||mText.includes('AUG')) month = 7;
-    else if(mText.includes('SEP')) month = 8; else if(mText.includes('OKT')||mText.includes('OCT')) month = 9;
-    else if(mText.includes('NOV')) month = 10; else if(mText.includes('DIS')||mText.includes('DEC')) month = 11;
-    return new Date(2026, month, cleanDay);
-}
 
 function buildScheduleData(ssRows, kRows) {
     const data = [];
@@ -342,24 +259,6 @@ async function loadPetugasMingguIni() {
     }
 }
 window.addEventListener('load', loadPetugasMingguIni);
-
-document.getElementById("menu-toggle").addEventListener("click", () => {
-    document.getElementById("nav-links").classList.toggle("active");
-});
-document.querySelectorAll("#nav-links a").forEach(link => {
-    link.addEventListener("click", () => {
-        document.getElementById("nav-links").classList.remove("active");
-    });
-});
-
-const fadeElements = document.querySelectorAll('.fade');
-function checkFade() {
-    fadeElements.forEach(el => {
-        if (el.getBoundingClientRect().top < window.innerHeight * 0.85) el.classList.add('show');
-    });
-}
-window.addEventListener('scroll', checkFade);
-window.addEventListener('load', checkFade);
 </script>
 
 </body>
