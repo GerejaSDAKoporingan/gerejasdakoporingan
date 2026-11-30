@@ -64,7 +64,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 .contact-box { background: var(--bg); padding: 45px; border-radius: var(--radius); box-shadow: var(--shadow); border: 1px solid #f0f0f2; }
 .contact-box h3 { font-family: 'Playfair Display', serif; margin-bottom: 20px; color: var(--primary); font-size: 20px; }
 .contact-box p { margin-bottom: 16px; color: #515154; font-size: 15px; }
-.map-container { width: 100%; min-height: 450px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.map-container { width: 100%; height: 450px; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 
 .contact-fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 999; display: flex; flex-direction: column; align-items: flex-end; }
 .fab-menu { display: none; flex-direction: column; gap: 12px; margin-bottom: 14px; }
@@ -80,16 +80,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 @media (max-width: 900px) {
   .menu-toggle { display: block; }
-  .social-top { order: -1; margin-bottom: 20px; }
   .navbar ul { position: absolute; top: 75px; right: 5%; background: rgba(11, 29, 58, 0.96); backdrop-filter: blur(20px); width: 240px; flex-direction: column; align-items: flex-end; padding: 24px; border-radius: 16px; display: none; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
   .navbar ul.active { display: flex; }
   .navbar ul li { width: 100%; margin-bottom: 18px; }
+  .navbar ul li:last-child { margin-bottom: 0; }
   .banner h1 { font-size: 32px; }
   .elders-grid { grid-template-columns: 1fr; gap: 24px; }
   .elder-img { height: 280px; }
   .contact-grid { grid-template-columns: 1fr; gap: 30px; }
   .contact-box { padding: 28px 22px; }
-  .map-container { min-height: 300px; }
+  .map-container { height: 300px; }
   .contact-fab-container { bottom: 20px; right: 20px; }
 }
 </style>
@@ -111,8 +111,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
         </ul>
         <div class="nav-right" style="display: flex; align-items: center; gap: 20px;">
             <div class="social-top">
-                <a href="https://www.facebook.com/share/187svoWKJs/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.youtube.com/@GerejaSDAKoporingan" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.facebook.com/share/187svoWKJs/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.youtube.com/@GerejaSDAKoporingan" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
             </div>
             <div class="menu-toggle" id="menu-toggle">☰</div>
         </div>
@@ -208,9 +208,9 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 <div class="contact-fab-container">
     <div class="fab-menu" id="fab-menu">
-        <a href="https://wa.me/60146536328" class="fab-item" target="_blank"><i class="fab fa-whatsapp"></i> Ketua Elder</a>
+        <a href="https://wa.me/60146536328" class="fab-item" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i> Ketua Elder</a>
     </div>
-    <button class="main-fab" onclick="toggleFab()"><i class="fab fa-whatsapp"></i></button>
+    <button type="button" class="main-fab" onclick="toggleFab()" aria-label="Hubungi via WhatsApp"><i class="fab fa-whatsapp"></i></button>
 </div>
 
 <footer class="footer">
@@ -224,11 +224,16 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 <script>
 const bgMusic = document.getElementById('bg-music');
 const savedTime = sessionStorage.getItem('musicTime');
-if (savedTime !== null) bgMusic.currentTime = parseFloat(savedTime);
+const parsedTime = savedTime !== null ? parseFloat(savedTime) : NaN;
+if (!isNaN(parsedTime)) {
+    const restoreTime = () => { bgMusic.currentTime = parsedTime; };
+    if (bgMusic.readyState >= 1) restoreTime();
+    else bgMusic.addEventListener('loadedmetadata', restoreTime, { once: true });
+}
 bgMusic.addEventListener('timeupdate', () => sessionStorage.setItem('musicTime', bgMusic.currentTime));
 const pp = bgMusic.play();
 if (pp !== undefined) pp.catch(() => {});
-document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play(); });
+document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play().catch(() => {}); });
 
 function toggleFab() { document.getElementById('fab-menu').classList.toggle('active'); }
 

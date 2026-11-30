@@ -24,7 +24,7 @@
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg-light); color: var(--text); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: var(--bg-light); color: var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
 
 .navbar { position: fixed; width: 100%; top: 0; padding: 20px 0; background: rgba(11, 29, 58, 0.92); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); z-index: 1000; }
 .nav-inner { width: 92%; max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; }
@@ -43,7 +43,7 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans
 .banner h1 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 40px); font-weight: 700; color: var(--primary); }
 .banner p { color: var(--text-muted); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; }
 
-.picker-container { background: var(--bg); border-bottom: 1px solid #f0f0f2; position: sticky; top: 82px; z-index: 999; padding: 15px 0; }
+.picker-container { background: var(--bg); border-bottom: 1px solid #f0f0f2; position: sticky; top: 88px; z-index: 999; padding: 15px 0; }
 .sabbath-picker { display: flex; gap: 10px; overflow-x: auto; padding: 0 5%; scrollbar-width: none; scroll-behavior: smooth; }
 .sabbath-picker::-webkit-scrollbar { display: none; }
 .pill { flex: 0 0 auto; padding: 10px 22px; border-radius: 50px; background: #f0f1f5; color: var(--text); font-weight: 600; font-size: 13px; cursor: pointer; border: none; transition: 0.3s; }
@@ -66,8 +66,10 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans
 
 @media (max-width: 900px) {
   .menu-toggle { display: block; }
-  .navbar ul { position: absolute; top: 75px; right: 5%; background: rgba(11, 29, 58, 0.96); backdrop-filter: blur(20px); width: 240px; flex-direction: column; padding: 24px; border-radius: 16px; display: none; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+  .navbar ul { position: absolute; top: 75px; right: 5%; background: rgba(11, 29, 58, 0.96); backdrop-filter: blur(20px); width: 240px; flex-direction: column; align-items: flex-end; padding: 24px; border-radius: 16px; display: none; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
   .navbar ul.active { display: flex; }
+  .navbar ul li { width: 100%; margin-bottom: 18px; }
+  .navbar ul li:last-child { margin-bottom: 0; }
   .banner h1 { font-size: 24px; }
   .petugas-grid { grid-template-columns: 1fr; }
 }
@@ -89,8 +91,8 @@ body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans
         </ul>
         <div class="nav-right" style="display: flex; align-items: center; gap: 20px;">
             <div class="social-top">
-                <a href="https://www.facebook.com/share/187svoWKJs/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.youtube.com/@GerejaSDAKoporingan" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.facebook.com/share/187svoWKJs/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.youtube.com/@GerejaSDAKoporingan" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
             </div>
             <div class="menu-toggle" id="menu-toggle">☰</div>
         </div>
@@ -147,8 +149,13 @@ function parseCSV(text) {
     return rows;
 }
 
+function escapeHTML(str) {
+    return String(str).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
 function parseSmartDate(dayStr, monthStr) {
-    const cleanDay = parseInt((dayStr||"").replace(/[^\d]/g, '')) || 1;
+    const dayMatch = (dayStr || "").match(/\d+/);
+    const cleanDay = dayMatch ? parseInt(dayMatch[0], 10) : 1;
     let month = 6; 
     let mText = (monthStr || "").toUpperCase();
     
@@ -168,6 +175,7 @@ async function loadLiveSchedule() {
             fetch(SS_CSV_URL),
             fetch(KHOTBAH_CSV_URL)
         ]);
+        if (!ssResponse.ok || !khotbahResponse.ok) throw new Error('HTTP error');
         
         const ssText = await ssResponse.text();
         const khotbahText = await khotbahResponse.text();
@@ -225,6 +233,7 @@ async function loadLiveSchedule() {
     } catch (error) {
         console.error(error);
         document.getElementById('date-picker').innerHTML = `<div class="status-msg" style="color:#d63b3b;">Sistem gagal menyambung ke Google Sheets.</div>`;
+        document.getElementById('schedule-content').innerHTML = `<div class="status-msg" style="color:#d63b3b;">Sila semak sambungan internet dan cuba lagi.</div>`;
     }
 }
 
@@ -259,8 +268,10 @@ function buildDatePicker() {
 
     if (picker.children.length > 0) {
         const activePill = picker.children[autoSelect];
-        activePill.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+        picker.scrollTo({ left: activePill.offsetLeft - picker.clientWidth / 2 + activePill.clientWidth / 2, behavior: 'smooth' });
         renderSchedule(autoSelect);
+    } else {
+        document.getElementById('schedule-content').innerHTML = '<div class="status-msg">Tiada jadual ditemui buat masa ini.</div>';
     }
 }
 
@@ -276,7 +287,7 @@ function renderSchedule(index) {
             </div>
             <div class="card">
                 ${r("Bacaan Keluarga & Kesihatan", data.ss.kesihatan, "fa-heart-pulse")}
-                ${r("Pianist", data.ss.piano, "fa-piano")}
+                ${r("Pianist", data.ss.piano, "fa-music")}
                 ${r("Media", data.ss.media, "fa-laptop-code")}
                 ${r("Laporan & Jurutulis", data.ss.tulis, "fa-pen-nib")}
             </div>
@@ -298,17 +309,22 @@ function renderSchedule(index) {
         </div>`;
 }
 
-function r(t, n, i) { return `<div class="role-item"><div class="role-icon"><i class="fas ${i}"></i></div><div class="role-text"><span>${t}</span><strong>${n}</strong></div></div>`; }
+function r(t, n, i) { return `<div class="role-item"><div class="role-icon"><i class="fas ${i}"></i></div><div class="role-text"><span>${escapeHTML(t)}</span><strong>${escapeHTML(n)}</strong></div></div>`; }
 
 window.addEventListener('load', loadLiveSchedule);
 
 const bgMusic = document.getElementById('bg-music');
 const savedTime = sessionStorage.getItem('musicTime');
-if (savedTime !== null) bgMusic.currentTime = parseFloat(savedTime);
+const parsedTime = savedTime !== null ? parseFloat(savedTime) : NaN;
+if (!isNaN(parsedTime)) {
+    const restoreTime = () => { bgMusic.currentTime = parsedTime; };
+    if (bgMusic.readyState >= 1) restoreTime();
+    else bgMusic.addEventListener('loadedmetadata', restoreTime, { once: true });
+}
 bgMusic.addEventListener('timeupdate', () => sessionStorage.setItem('musicTime', bgMusic.currentTime));
 const pp = bgMusic.play();
 if (pp !== undefined) pp.catch(() => {});
-document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play(); });
+document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play().catch(() => {}); });
 
 document.getElementById("menu-toggle").addEventListener("click", () => document.getElementById("nav-links").classList.toggle("active"));
 document.querySelectorAll("#nav-links a").forEach(link => {

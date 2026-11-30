@@ -73,10 +73,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 @media (max-width: 900px) {
   .menu-toggle { display: block; }
-  .social-top { order: -1; margin-bottom: 20px; }
   .navbar ul { position: absolute; top: 75px; right: 5%; background: rgba(11, 29, 58, 0.96); backdrop-filter: blur(20px); width: 240px; flex-direction: column; align-items: flex-end; padding: 24px; border-radius: 16px; display: none; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
   .navbar ul.active { display: flex; }
   .navbar ul li { width: 100%; margin-bottom: 18px; }
+  .navbar ul li:last-child { margin-bottom: 0; }
   .banner h1 { font-size: 28px; }
   .summary-card { padding: 30px 20px; }
   .timeline::after { left: 28px; }
@@ -106,8 +106,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
         </ul>
         <div class="nav-right" style="display: flex; align-items: center; gap: 20px;">
             <div class="social-top">
-                <a href="https://www.facebook.com/share/187svoWKJs/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.youtube.com/@GerejaSDAKoporingan" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.facebook.com/share/187svoWKJs/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.youtube.com/@GerejaSDAKoporingan" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
             </div>
             <div class="menu-toggle" id="menu-toggle">☰</div>
         </div>
@@ -279,11 +279,16 @@ window.addEventListener('load', checkFade);
 
 const bgMusic = document.getElementById('bg-music');
 const savedTime = sessionStorage.getItem('musicTime');
-if (savedTime) bgMusic.currentTime = parseFloat(savedTime);
+const parsedTime = savedTime !== null ? parseFloat(savedTime) : NaN;
+if (!isNaN(parsedTime)) {
+    const restoreTime = () => { bgMusic.currentTime = parsedTime; };
+    if (bgMusic.readyState >= 1) restoreTime();
+    else bgMusic.addEventListener('loadedmetadata', restoreTime, { once: true });
+}
 bgMusic.addEventListener('timeupdate', () => sessionStorage.setItem('musicTime', bgMusic.currentTime));
 const pp = bgMusic.play();
 if (pp !== undefined) pp.catch(() => {});
-document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play(); });
+document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play().catch(() => {}); });
 </script>
 
 </body>

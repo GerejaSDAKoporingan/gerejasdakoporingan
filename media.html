@@ -95,10 +95,10 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
 
 @media (max-width: 900px) {
   .menu-toggle { display: block; }
-  .social-top { order: -1; margin-bottom: 20px; }
   .navbar ul { position: absolute; top: 75px; right: 5%; background: rgba(11, 29, 58, 0.96); backdrop-filter: blur(20px); width: 240px; flex-direction: column; align-items: flex-end; padding: 24px; border-radius: 16px; display: none; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
   .navbar ul.active { display: flex; }
   .navbar ul li { width: 100%; margin-bottom: 18px; }
+  .navbar ul li:last-child { margin-bottom: 0; }
   .banner h1 { font-size: 32px; }
   .lightbox-nav { width: 40px; height: 40px; font-size: 20px; }
   .lightbox-prev { left: 10px; }
@@ -122,8 +122,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 90px; }
         </ul>
         <div class="nav-right" style="display: flex; align-items: center; gap: 20px;">
             <div class="social-top">
-                <a href="https://www.facebook.com/share/187svoWKJs/?mibextid=wwXIfr" target="_blank"><i class="fab fa-facebook"></i></a>
-                <a href="https://www.youtube.com/@GerejaSDAKoporingan" target="_blank"><i class="fab fa-youtube"></i></a>
+                <a href="https://www.facebook.com/share/187svoWKJs/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="fab fa-facebook"></i></a>
+                <a href="https://www.youtube.com/@GerejaSDAKoporingan" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
             </div>
             <div class="menu-toggle" id="menu-toggle">☰</div>
         </div>
@@ -211,11 +211,16 @@ const PROXY = "https://api.allorigins.win/raw?url=";
 
 const bgMusic = document.getElementById('bg-music');
 const savedTime = sessionStorage.getItem('musicTime');
-if (savedTime !== null) bgMusic.currentTime = parseFloat(savedTime);
+const parsedTime = savedTime !== null ? parseFloat(savedTime) : NaN;
+if (!isNaN(parsedTime)) {
+    const restoreTime = () => { bgMusic.currentTime = parsedTime; };
+    if (bgMusic.readyState >= 1) restoreTime();
+    else bgMusic.addEventListener('loadedmetadata', restoreTime, { once: true });
+}
 bgMusic.addEventListener('timeupdate', () => sessionStorage.setItem('musicTime', bgMusic.currentTime));
 const pp = bgMusic.play();
 if (pp !== undefined) pp.catch(() => {});
-document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play(); });
+document.addEventListener('click', () => { if (bgMusic.paused) bgMusic.play().catch(() => {}); });
 
 document.getElementById("menu-toggle").addEventListener("click", () => {
     document.getElementById("nav-links").classList.toggle("active");
@@ -226,10 +231,9 @@ document.querySelectorAll("#nav-links a").forEach(link => {
     });
 });
 
-const fadeElements = document.querySelectorAll('.fade');
 function checkFade() {
     const triggerBottom = window.innerHeight * 0.85;
-    fadeElements.forEach(el => {
+    document.querySelectorAll('.fade:not(.show)').forEach(el => {
         if (el.getBoundingClientRect().top < triggerBottom) el.classList.add('show');
     });
 }
@@ -282,9 +286,16 @@ document.addEventListener('keydown', e => {
 });
 lb.onclick = e => { if (e.target === lb) closeLightbox(); };
 
+const galleryImgs = Array.from(document.querySelectorAll('.gallery img'));
+const galleryPhotos = galleryImgs.map(img => img.src);
+galleryImgs.forEach((img, index) => {
+    img.addEventListener('click', () => openLightbox(galleryPhotos, index));
+});
+
 async function scrapeAlbumPhotos(albumUrl) {
     const proxyUrl = PROXY + encodeURIComponent(albumUrl);
     const resp = await fetch(proxyUrl);
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
     const html = await resp.text();
     const photoUrls = [];
     const regex = /"src":"(https:\\\/\\\/[^"]*?scontent[^"]*?)"/g;
@@ -318,12 +329,13 @@ async function loadAlbums() {
             </div>
         `;
         container.appendChild(card);
+        checkFade();
         
         try {
             const photos = await scrapeAlbumPhotos(album.url);
             const info = card.querySelector('.album-info');
             if (photos.length > 0) {
-                card.innerHTML = `<img src="${photos[0]}" alt="${album.label}" loading="lazy"><div class="album-info"><h3>${album.label}</h3><p>${photos.length} foto</p></div>`;
+                card.innerHTML = `<img src="${photos[0]}" alt="${album.label}" loading="lazy" onerror="this.style.display='none'"><div class="album-info"><h3>${album.label}</h3><p>${photos.length} foto</p></div>`;
                 card.onclick = () => openLightbox(photos, 0);
             } else {
                 info.innerHTML = `<h3>${album.label}</h3><p>Tiada foto ditemui.</p>`;
